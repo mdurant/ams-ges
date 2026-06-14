@@ -1,0 +1,61 @@
+substitutions:
+  _REGION: southamerica-west1
+  _SERVICE: ams-ges
+  _ARTIFACT_REPOSITORY: ams-ges
+  _CLOUD_SQL_INSTANCE: ""
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  - name: composer:2
+    id: composer-install
+    entrypoint: composer
+    args: ["install", "--no-interaction", "--prefer-dist", "--optimize-autoloader"]
+
+  - name: node:24-alpine
+    id: npm-build
+    entrypoint: sh
+    args: ["-c", "npm ci && npm run build"]
+
+  - name: composer:2
+    id: tests
+    entrypoint: sh
+    args:
+      - -c
+      - |
+        cp .env.example .env
+        php artisan key:generate
+        DB_CONNECTION=sqlite DB_DATABASE=:memory: MAIL_MAILER=array QUEUE_CONNECTION=sync php artisan test
+
+  - name: gcr.io/cloud-builders/docker
+    id: docker-build
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_ARTIFACT_REPOSITORY}/${_SERVICE}:$SHORT_SHA
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    id: docker-push
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_ARTIFACT_REPOSITORY}/${_SERVICE}:$SHORT_SHA
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    id: deploy-app
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_ARTIFACT_REPOSITORY}/${_SERVICE}:$SHORT_SHA
+      - --region=${_REGION}
+      - --platform=managed
+      - --allow-unauthenticated
+      - --port=8080
+      - --set-env-vars=APP_ENV=production,APP_DEBUG=false,APP_TIMEZONE=America/Santiago,LOG_CHANNEL=stderr
+      - --set-cloudsql-instances=${_CLOUD_SQL_INSTANCE}
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_ARTIFACT_REPOSITORY}/${_SERVICE}:$SHORT_SHA

@@ -1,10 +1,15 @@
-<div class="grid gap-6 xl:grid-cols-[420px_1fr]">
-    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h1 class="text-xl font-bold">{{ $editingId ? 'Editar orden' : 'Nueva orden' }}</h1>
-        <form wire:submit="save" class="mt-5 space-y-4">
+<div class="grid gap-6 xl:grid-cols-[minmax(0,420px)_1fr]">
+    <section class="form-panel">
+        <div class="border-b border-border-soft pb-5">
+            <p class="page-eyebrow">Mantenimiento</p>
+            <h1 class="page-title mt-2 text-xl">{{ $editingId ? 'Editar orden' : 'Nueva orden' }}</h1>
+            <p class="page-subtitle">Programa trabajos correctivos o preventivos.</p>
+        </div>
+
+        <form wire:submit="save" class="mt-6 space-y-4">
             <div>
-                <label class="text-sm font-medium">Ticket relacionado</label>
-                <select wire:model="form.ticket_id" class="mt-1 w-full rounded-xl border-slate-300">
+                <label>Ticket relacionado</label>
+                <select wire:model="form.ticket_id">
                     <option value="">Sin ticket</option>
                     @foreach ($tickets as $ticket)
                         <option value="{{ $ticket->id }}">{{ $ticket->folio }} · {{ $ticket->title }}</option>
@@ -13,8 +18,8 @@
             </div>
 
             <div>
-                <label class="text-sm font-medium">Activo</label>
-                <select wire:model="form.asset_id" class="mt-1 w-full rounded-xl border-slate-300">
+                <label>Activo</label>
+                <select wire:model="form.asset_id">
                     <option value="">Sin activo</option>
                     @foreach ($assets as $asset)
                         <option value="{{ $asset->id }}">{{ $asset->code }} · {{ $asset->name }}</option>
@@ -23,23 +28,23 @@
             </div>
 
             <div>
-                <label class="text-sm font-medium">Resumen</label>
-                <input wire:model="form.summary" class="mt-1 w-full rounded-xl border-slate-300">
-                @error('form.summary') <p class="text-sm text-rose-600">{{ $message }}</p> @enderror
+                <label>Resumen<span class="required-mark">*</span></label>
+                <input wire:model="form.summary" placeholder="Descripción breve del trabajo">
+                @error('form.summary') <p class="field-error">{{ $message }}</p> @enderror
             </div>
 
-            <div class="grid gap-4 md:grid-cols-2">
+            <div class="grid gap-4 sm:grid-cols-2">
                 <div>
-                    <label class="text-sm font-medium">Tipo</label>
-                    <select wire:model="form.type" class="mt-1 w-full rounded-xl border-slate-300">
+                    <label>Tipo</label>
+                    <select wire:model="form.type">
                         @foreach ($types as $type)
                             <option value="{{ $type }}">{{ $type }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div>
-                    <label class="text-sm font-medium">Estado</label>
-                    <select wire:model="form.status" class="mt-1 w-full rounded-xl border-slate-300">
+                    <label>Estado</label>
+                    <select wire:model="form.status">
                         @foreach ($statuses as $orderStatus)
                             <option value="{{ $orderStatus }}">{{ $orderStatus }}</option>
                         @endforeach
@@ -48,8 +53,8 @@
             </div>
 
             <div>
-                <label class="text-sm font-medium">Técnico</label>
-                <select wire:model="form.assigned_to" class="mt-1 w-full rounded-xl border-slate-300">
+                <label>Técnico</label>
+                <select wire:model="form.assigned_to">
                     <option value="">Sin asignar</option>
                     @foreach ($users as $user)
                         <option value="{{ $user->id }}">{{ $user->name }}</option>
@@ -58,47 +63,52 @@
             </div>
 
             <div>
-                <label class="text-sm font-medium">Programación</label>
-                <input type="datetime-local" wire:model="form.scheduled_at" class="mt-1 w-full rounded-xl border-slate-300">
+                <label>Programación</label>
+                <input type="datetime-local" wire:model="form.scheduled_at">
             </div>
 
-            <textarea wire:model="form.resolution_notes" rows="3" placeholder="Notas de resolución" class="w-full rounded-xl border-slate-300"></textarea>
+            <div>
+                <label>Notas de resolución</label>
+                <textarea wire:model="form.resolution_notes" rows="3" placeholder="Detalle de cierre o hallazgos"></textarea>
+            </div>
 
-            <div class="flex gap-3">
-                <button class="rounded-xl bg-slate-950 px-4 py-2 font-semibold text-white">Guardar</button>
+            <div class="flex flex-col gap-3 border-t border-border-soft pt-5 sm:flex-row">
+                <button type="submit" class="btn-primary">Guardar</button>
                 @if ($editingId)
-                    <button type="button" wire:click="resetForm" class="rounded-xl border border-slate-300 px-4 py-2">Cancelar</button>
+                    <button type="button" wire:click="resetForm" class="btn-secondary">Cancelar</button>
                 @endif
             </div>
         </form>
     </section>
 
-    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section class="app-card">
         <h2 class="text-xl font-bold">Órdenes de trabajo</h2>
+        <p class="page-subtitle">Seguimiento de ejecución y asignación.</p>
+
         <div class="mt-5 overflow-x-auto">
-            <table class="w-full text-left text-sm">
-                <thead class="border-b text-xs uppercase text-slate-500">
+            <table class="data-table min-w-[640px]">
+                <thead>
                     <tr>
-                        <th class="py-3">Orden</th>
+                        <th>Orden</th>
                         <th>Activo</th>
                         <th>Técnico</th>
                         <th>Estado</th>
                         <th></th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
+                <tbody>
                     @foreach ($workOrders as $workOrder)
                         <tr>
-                            <td class="py-3">
+                            <td>
                                 <p class="font-semibold">{{ $workOrder->folio }}</p>
-                                <p class="text-xs text-slate-500">{{ $workOrder->summary }}</p>
+                                <p class="text-xs text-text-tertiary">{{ $workOrder->summary }}</p>
                             </td>
                             <td>{{ $workOrder->asset?->name ?? '-' }}</td>
                             <td>{{ $workOrder->assignee?->name ?? '-' }}</td>
-                            <td><span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold">{{ $workOrder->status }}</span></td>
+                            <td><span class="badge-brand">{{ $workOrder->status }}</span></td>
                             <td class="text-right">
                                 @can('update', $workOrder)
-                                    <button wire:click="edit({{ $workOrder->id }})" class="font-semibold text-cyan-700">Editar</button>
+                                    <button wire:click="edit({{ $workOrder->id }})" class="btn-ghost">Editar</button>
                                 @endcan
                             </td>
                         </tr>

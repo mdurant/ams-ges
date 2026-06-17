@@ -1,25 +1,29 @@
-<div class="space-y-6">
-    <div class="rounded-2xl border border-cyan-300/20 bg-cyan-300/10 p-4 text-sm text-cyan-100">
-        Enviamos un código de 6 dígitos a tu correo. Debes validar la cuenta antes de ingresar al AMS.
+<div>
+    <div class="mb-8 hidden lg:block">
+        <p class="page-eyebrow">Verificación</p>
+        <h1 class="page-title mt-2 text-2xl">Validar cuenta</h1>
+        <p class="page-subtitle">Ingresa el código de 6 dígitos enviado a tu correo.</p>
     </div>
 
-    @if (session('status'))
-        <div class="rounded-2xl border border-emerald-300/20 bg-emerald-300/10 p-4 text-sm text-emerald-100">
-            {{ session('status') }}
-        </div>
-    @endif
-
-    <form wire:submit="verify" class="space-y-5">
-        <div>
-            <label class="text-sm font-medium text-slate-200" for="code">Código</label>
-            <input id="code" type="text" wire:model="code" inputmode="numeric" maxlength="6" class="mt-2 w-full rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-center text-2xl tracking-[0.5em] text-white outline-none ring-cyan-300 focus:ring">
-            @error('code') <p class="mt-2 text-sm text-rose-300">{{ $message }}</p> @enderror
+    <div class="space-y-6">
+        <div class="rounded-2xl border border-brand-100 bg-brand-50 p-4 text-sm text-brand-700">
+            Enviamos un código de 6 dígitos a tu correo. Debes validar la cuenta antes de ingresar al AMS.
         </div>
 
-        <button class="w-full rounded-xl bg-cyan-300 px-4 py-3 font-bold text-slate-950 hover:bg-cyan-200">Verificar cuenta</button>
-    </form>
+        @if (session('status'))
+            <div class="flash-success">{{ session('status') }}</div>
+        @endif
 
-    <button wire:click="resend" class="w-full rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-slate-200 hover:bg-white/10">
-        Reenviar código
-    </button>
+        <form wire:submit="verify" class="space-y-5">
+            <div>
+                <label for="code">Código</label>
+                <input id="code" type="text" wire:model="code" inputmode="numeric" maxlength="6" class="auth-input text-center text-2xl tracking-[0.5em]">
+                @error('code') <p class="field-error">{{ $message }}</p> @enderror
+            </div>
+
+            <button type="submit" class="btn-primary w-full py-3">Verificar cuenta</button>
+        </form>
+
+        <button wire:click="resend" class="btn-secondary w-full">Reenviar código</button>
+    </div>
 </div>

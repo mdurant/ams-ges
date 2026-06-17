@@ -1,18 +1,24 @@
-<form wire:submit="sendResetLink" class="space-y-5">
-    @if (session('status'))
-        <div class="rounded-2xl border border-emerald-300/20 bg-emerald-300/10 p-4 text-sm text-emerald-100">
-            {{ session('status') }}
-        </div>
-    @endif
-
-    <p class="text-sm text-slate-300">Ingresa tu correo y enviaremos un enlace seguro para restablecer la contraseña.</p>
-
-    <div>
-        <label class="text-sm font-medium text-slate-200" for="email">Correo</label>
-        <input id="email" type="email" wire:model="email" autocomplete="email" class="mt-2 w-full rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-white outline-none ring-cyan-300 focus:ring">
-        @error('email') <p class="mt-2 text-sm text-rose-300">{{ $message }}</p> @enderror
+<div>
+    <div class="mb-8 hidden lg:block">
+        <p class="page-eyebrow">Recuperación</p>
+        <h1 class="page-title mt-2 text-2xl">Restablecer acceso</h1>
+        <p class="page-subtitle">Te enviaremos un enlace seguro a tu correo.</p>
     </div>
 
-    <button class="w-full rounded-xl bg-cyan-300 px-4 py-3 font-bold text-slate-950 hover:bg-cyan-200">Enviar enlace</button>
-    <a href="{{ route('login') }}" wire:navigate class="block text-center text-sm text-slate-300 hover:text-white">Volver al login</a>
-</form>
+    <form wire:submit="sendResetLink" class="space-y-5">
+        @if (session('status'))
+            <div class="flash-success">{{ session('status') }}</div>
+        @endif
+
+        <p class="text-sm text-text-secondary">Ingresa tu correo y enviaremos un enlace para restablecer la contraseña.</p>
+
+        <div>
+            <label for="email">Correo</label>
+            <input id="email" type="email" wire:model="email" autocomplete="email" class="auth-input">
+            @error('email') <p class="field-error">{{ $message }}</p> @enderror
+        </div>
+
+        <button type="submit" class="btn-primary w-full py-3">Enviar enlace</button>
+        <a href="{{ route('login') }}" wire:navigate class="block text-center text-sm font-medium text-brand-600 hover:text-brand-700">Volver al login</a>
+    </form>
+</div>

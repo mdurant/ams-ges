@@ -1,70 +1,81 @@
-<div class="grid gap-6 xl:grid-cols-[420px_1fr]">
-    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h1 class="text-xl font-bold">{{ $editingId ? 'Editar usuario' : 'Nuevo usuario' }}</h1>
-        <form wire:submit="save" class="mt-5 space-y-4">
+<div class="grid gap-6 xl:grid-cols-[minmax(0,420px)_1fr]">
+    <section class="form-panel">
+        <div class="border-b border-border-soft pb-5">
+            <p class="page-eyebrow">Administración</p>
+            <h1 class="page-title mt-2 text-xl">{{ $editingId ? 'Editar usuario' : 'Nuevo usuario' }}</h1>
+            <p class="page-subtitle">Gestión de accesos, roles y estado de cuenta.</p>
+        </div>
+
+        <form wire:submit="save" class="mt-6 space-y-4">
             <div>
-                <label class="text-sm font-medium">Nombre</label>
-                <input wire:model="form.name" class="mt-1 w-full rounded-xl border-slate-300">
-                @error('form.name') <p class="text-sm text-rose-600">{{ $message }}</p> @enderror
+                <label>Nombre<span class="required-mark">*</span></label>
+                <input wire:model="form.name">
+                @error('form.name') <p class="field-error">{{ $message }}</p> @enderror
             </div>
             <div>
-                <label class="text-sm font-medium">Correo</label>
-                <input wire:model="form.email" type="email" class="mt-1 w-full rounded-xl border-slate-300">
-                @error('form.email') <p class="text-sm text-rose-600">{{ $message }}</p> @enderror
+                <label>Correo<span class="required-mark">*</span></label>
+                <input wire:model="form.email" type="email">
+                @error('form.email') <p class="field-error">{{ $message }}</p> @enderror
             </div>
             <div>
-                <label class="text-sm font-medium">Contraseña</label>
-                <input wire:model="form.password" type="password" class="mt-1 w-full rounded-xl border-slate-300">
-                @error('form.password') <p class="text-sm text-rose-600">{{ $message }}</p> @enderror
+                <label>Contraseña</label>
+                <input wire:model="form.password" type="password" placeholder="{{ $editingId ? 'Dejar vacío para no cambiar' : '' }}">
+                @error('form.password') <p class="field-error">{{ $message }}</p> @enderror
             </div>
             <div>
-                <label class="text-sm font-medium">Rol</label>
-                <select wire:model="form.role" class="mt-1 w-full rounded-xl border-slate-300">
+                <label>Rol</label>
+                <select wire:model="form.role">
                     @foreach ($roles as $role)
                         <option value="{{ $role->name }}">{{ $role->name }}</option>
                     @endforeach
                 </select>
             </div>
-            <label class="flex items-center gap-3 text-sm">
-                <input type="checkbox" wire:model="form.is_active" class="rounded border-slate-300">
+            <label class="flex items-center gap-3 text-sm text-text-secondary">
+                <input type="checkbox" wire:model="form.is_active" class="rounded border-border-strong text-brand-500 focus:ring-brand-500">
                 Cuenta activa
             </label>
-            <div class="flex gap-3">
-                <button class="rounded-xl bg-slate-950 px-4 py-2 font-semibold text-white">Guardar</button>
+            <div class="flex flex-col gap-3 border-t border-border-soft pt-5 sm:flex-row">
+                <button type="submit" class="btn-primary">Guardar</button>
                 @if ($editingId)
-                    <button type="button" wire:click="resetForm" class="rounded-xl border border-slate-300 px-4 py-2">Cancelar</button>
+                    <button type="button" wire:click="resetForm" class="btn-secondary">Cancelar</button>
                 @endif
             </div>
         </form>
     </section>
 
-    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section class="app-card">
         <h2 class="text-xl font-bold">Usuarios y roles</h2>
+        <p class="page-subtitle">Control de acceso al sistema AMS.</p>
+
         <div class="mt-5 overflow-x-auto">
-            <table class="w-full text-left text-sm">
-                <thead class="border-b text-xs uppercase text-slate-500">
+            <table class="data-table min-w-[720px]">
+                <thead>
                     <tr>
-                        <th class="py-3">Usuario</th>
+                        <th>Usuario</th>
                         <th>Rol</th>
                         <th>Verificación</th>
                         <th>Estado</th>
                         <th></th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
+                <tbody>
                     @foreach ($users as $user)
                         <tr>
-                            <td class="py-3">
+                            <td>
                                 <p class="font-semibold">{{ $user->name }}</p>
-                                <p class="text-xs text-slate-500">{{ $user->email }}</p>
+                                <p class="text-xs text-text-tertiary">{{ $user->email }}</p>
                             </td>
                             <td>{{ $user->roles->pluck('name')->join(', ') ?: '-' }}</td>
                             <td>{{ $user->email_verified_at ? $user->email_verified_at->format('d-m-Y') : 'Pendiente' }}</td>
-                            <td>{{ $user->is_active ? 'Activo' : 'Inactivo' }}</td>
+                            <td>
+                                <span @class(['badge', $user->is_active ? 'badge-success' : 'badge-neutral'])>
+                                    {{ $user->is_active ? 'Activo' : 'Inactivo' }}
+                                </span>
+                            </td>
                             <td class="space-x-2 text-right">
-                                <button wire:click="edit({{ $user->id }})" class="font-semibold text-cyan-700">Editar</button>
+                                <button wire:click="edit({{ $user->id }})" class="btn-ghost">Editar</button>
                                 @unless ($user->email_verified_at)
-                                    <button wire:click="sendVerificationCode({{ $user->id }})" class="font-semibold text-amber-700">Enviar OTP</button>
+                                    <button wire:click="sendVerificationCode({{ $user->id }})" class="btn-ghost text-warning">Enviar OTP</button>
                                 @endunless
                             </td>
                         </tr>

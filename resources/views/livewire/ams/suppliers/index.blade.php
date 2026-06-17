@@ -1,53 +1,81 @@
-<div class="grid gap-6 xl:grid-cols-[420px_1fr]">
-    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h1 class="text-xl font-bold">{{ $editingId ? 'Editar proveedor' : 'Nuevo proveedor' }}</h1>
-        <form wire:submit="save" class="mt-5 space-y-4">
-            <input wire:model="form.name" placeholder="Razón social" class="w-full rounded-xl border-slate-300">
-            @error('form.name') <p class="text-sm text-rose-600">{{ $message }}</p> @enderror
-            <input wire:model="form.tax_id" placeholder="RUT/Tax ID" class="w-full rounded-xl border-slate-300">
-            <input wire:model="form.contact_name" placeholder="Contacto" class="w-full rounded-xl border-slate-300">
-            <input wire:model="form.email" type="email" placeholder="Correo" class="w-full rounded-xl border-slate-300">
-            <input wire:model="form.phone" placeholder="Teléfono" class="w-full rounded-xl border-slate-300">
-            <label class="flex items-center gap-3 text-sm">
-                <input type="checkbox" wire:model="form.is_active" class="rounded border-slate-300">
+<div class="grid gap-6 xl:grid-cols-[minmax(0,420px)_1fr]">
+    <section class="form-panel">
+        <div class="border-b border-border-soft pb-5">
+            <p class="page-eyebrow">Compras</p>
+            <h1 class="page-title mt-2 text-xl">{{ $editingId ? 'Editar proveedor' : 'Nuevo proveedor' }}</h1>
+            <p class="page-subtitle">Datos de contacto y estado comercial.</p>
+        </div>
+
+        <form wire:submit="save" class="mt-6 space-y-4">
+            <div>
+                <label>Razón social<span class="required-mark">*</span></label>
+                <input wire:model="form.name" placeholder="Nombre del proveedor">
+                @error('form.name') <p class="field-error">{{ $message }}</p> @enderror
+            </div>
+            <div>
+                <label>RUT/Tax ID</label>
+                <input wire:model="form.tax_id" placeholder="Identificador fiscal">
+            </div>
+            <div>
+                <label>Contacto</label>
+                <input wire:model="form.contact_name" placeholder="Persona de contacto">
+            </div>
+            <div>
+                <label>Correo</label>
+                <input wire:model="form.email" type="email" placeholder="correo@proveedor.com">
+            </div>
+            <div>
+                <label>Teléfono</label>
+                <input wire:model="form.phone" placeholder="+56 9 ...">
+            </div>
+            <label class="flex items-center gap-3 text-sm text-text-secondary">
+                <input type="checkbox" wire:model="form.is_active" class="rounded border-border-strong text-brand-500 focus:ring-brand-500">
                 Proveedor activo
             </label>
-            <div class="flex gap-3">
-                <button class="rounded-xl bg-slate-950 px-4 py-2 font-semibold text-white">Guardar</button>
+            <div class="flex flex-col gap-3 border-t border-border-soft pt-5 sm:flex-row">
+                <button type="submit" class="btn-primary">Guardar</button>
                 @if ($editingId)
-                    <button type="button" wire:click="resetForm" class="rounded-xl border border-slate-300 px-4 py-2">Cancelar</button>
+                    <button type="button" wire:click="resetForm" class="btn-secondary">Cancelar</button>
                 @endif
             </div>
         </form>
     </section>
 
-    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section class="app-card">
         <h2 class="text-xl font-bold">Proveedores</h2>
+        <p class="page-subtitle">Relación con inventario y repuestos.</p>
+
         <div class="mt-5 overflow-x-auto">
-            <table class="w-full text-left text-sm">
-                <thead class="border-b text-xs uppercase text-slate-500">
+            <table class="data-table min-w-[640px]">
+                <thead>
                     <tr>
-                        <th class="py-3">Proveedor</th>
+                        <th>Proveedor</th>
                         <th>Contacto</th>
                         <th>Repuestos</th>
                         <th>Estado</th>
                         <th></th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
+                <tbody>
                     @foreach ($suppliers as $supplier)
                         <tr>
-                            <td class="py-3">
+                            <td>
                                 <p class="font-semibold">{{ $supplier->name }}</p>
-                                <p class="text-xs text-slate-500">{{ $supplier->tax_id }}</p>
+                                <p class="text-xs text-text-tertiary">{{ $supplier->tax_id }}</p>
                             </td>
                             <td>
                                 <p>{{ $supplier->contact_name ?? '-' }}</p>
-                                <p class="text-xs text-slate-500">{{ $supplier->email }}</p>
+                                <p class="text-xs text-text-tertiary">{{ $supplier->email }}</p>
                             </td>
                             <td>{{ $supplier->spare_parts_count }}</td>
-                            <td>{{ $supplier->is_active ? 'Activo' : 'Inactivo' }}</td>
-                            <td class="text-right"><button wire:click="edit({{ $supplier->id }})" class="font-semibold text-cyan-700">Editar</button></td>
+                            <td>
+                                <span @class(['badge', $supplier->is_active ? 'badge-success' : 'badge-neutral'])>
+                                    {{ $supplier->is_active ? 'Activo' : 'Inactivo' }}
+                                </span>
+                            </td>
+                            <td class="text-right">
+                                <button wire:click="edit({{ $supplier->id }})" class="btn-ghost">Editar</button>
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>

@@ -17,7 +17,7 @@ const realtimeSubscriptions = new Set();
 
 const showToast = (message) => {
     const toast = document.createElement('div');
-    toast.className = 'fixed right-4 top-4 z-50 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white shadow-2xl';
+    toast.className = 'realtime-toast';
     toast.textContent = message;
     document.body.appendChild(toast);
     setTimeout(() => toast.remove(), 5000);

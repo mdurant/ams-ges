@@ -34,7 +34,7 @@
                 <input type="checkbox" wire:model="form.is_active" class="rounded border-border-strong text-brand-500 focus:ring-brand-500">
                 Cuenta activa
             </label>
-            <div class="flex flex-col gap-3 border-t border-border-soft pt-5 sm:flex-row">
+            <div class="form-actions">
                 <button type="submit" class="btn-primary">Guardar</button>
                 @if ($editingId)
                     <button type="button" wire:click="resetForm" class="btn-secondary">Cancelar</button>
@@ -47,8 +47,8 @@
         <h2 class="text-xl font-bold">Usuarios y roles</h2>
         <p class="page-subtitle">Control de acceso al sistema AMS.</p>
 
-        <div class="mt-5 overflow-x-auto">
-            <table class="data-table min-w-[720px]">
+        <div class="table-scroll mt-5">
+            <table class="data-table min-w-[40rem]">
                 <thead>
                     <tr>
                         <th>Usuario</th>

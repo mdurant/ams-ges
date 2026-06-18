@@ -36,13 +36,18 @@
 }
 
 @utility app-card {
-    @apply rounded-2xl border border-border-soft bg-surface-elevated p-5 shadow-sm md:p-6;
+    @apply min-w-0 max-w-full rounded-2xl border border-border-soft bg-surface-elevated p-4 shadow-sm sm:p-5 md:p-6;
     box-shadow: var(--shadow-card);
+}
+
+@utility form-grid {
+    @apply grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2;
 }
 
 @layer base {
     html {
         @apply scroll-smooth;
+        -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -56,7 +61,7 @@
     input:not([type='checkbox']):not([type='radio']):not([type='file']),
     select,
     textarea {
-        @apply w-full rounded-xl border border-border-strong bg-surface-elevated px-3.5 py-2.5 text-sm text-text-primary shadow-sm outline-none transition placeholder:text-text-tertiary focus:border-brand-500 focus:ring-4 focus:ring-brand-50 disabled:cursor-not-allowed disabled:bg-surface;
+        @apply box-border min-w-0 max-w-full w-full rounded-xl border border-border-strong bg-surface-elevated px-3.5 py-2.5 text-base text-text-primary shadow-sm outline-none transition placeholder:text-text-tertiary focus:border-brand-500 focus:ring-4 focus:ring-brand-50 disabled:cursor-not-allowed disabled:bg-surface sm:text-sm;
     }
 
     select {
@@ -73,6 +78,23 @@
 }
 
 @layer components {
+    .app-main {
+        @apply min-w-0 max-w-full flex-1 overflow-x-clip p-3 sm:p-4 md:p-6 lg:p-8;
+        padding-left: max(0.75rem, env(safe-area-inset-left));
+        padding-right: max(0.75rem, env(safe-area-inset-right));
+        padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+
+    .app-main > .grid,
+    .app-main > .space-y-6 > .grid,
+    .app-main .grid {
+        @apply min-w-0 w-full max-w-full;
+    }
+
+    .app-main .grid > * {
+        @apply min-w-0;
+    }
+
     .app-card-muted {
         @apply rounded-2xl border border-border-soft bg-surface p-4 md:p-5;
     }
@@ -82,11 +104,11 @@
     }
 
     .page-eyebrow {
-        @apply text-xs font-semibold uppercase tracking-[0.2em] text-brand-500;
+        @apply text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-brand-500 sm:text-xs sm:tracking-[0.2em];
     }
 
     .page-title {
-        @apply text-2xl font-bold tracking-tight text-text-primary md:text-3xl;
+        @apply text-xl font-bold tracking-tight text-text-primary sm:text-2xl md:text-3xl;
     }
 
     .page-subtitle {
@@ -114,7 +136,25 @@
     }
 
     .form-section {
-        @apply space-y-4 rounded-2xl border border-border-soft bg-surface p-4 md:p-5;
+        @apply min-w-0 space-y-4 rounded-2xl border border-border-soft bg-surface p-3 sm:p-4 md:p-5;
+    }
+
+    .form-section .grid > * {
+        @apply min-w-0;
+    }
+
+    .form-actions {
+        @apply flex flex-col gap-3 border-t border-border-soft pt-5 sm:flex-row;
+    }
+
+    .form-actions .btn-primary,
+    .form-actions .btn-secondary {
+        @apply w-full sm:w-auto;
+    }
+
+    .table-scroll {
+        @apply -mx-1 min-w-0 overflow-x-auto px-1 sm:mx-0 sm:px-0;
+        -webkit-overflow-scrolling: touch;
     }
 
     .field-hint {
@@ -214,6 +254,16 @@
     }
 
     .realtime-toast {
-        @apply fixed right-4 top-4 z-[100] max-w-sm rounded-2xl border border-border-soft bg-text-primary px-4 py-3 text-sm font-semibold text-white shadow-lg;
+        @apply fixed right-[max(1rem,env(safe-area-inset-right))] top-[max(1rem,env(safe-area-inset-top))] z-[100] max-w-[calc(100vw-2rem)] rounded-2xl border border-border-soft bg-text-primary px-4 py-3 text-sm font-semibold text-white shadow-lg sm:max-w-sm;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 32rem) {
+    .app-main {
+        @apply p-3 md:p-4;
+    }
+
+    .form-section {
+        @apply p-3;
     }
 }

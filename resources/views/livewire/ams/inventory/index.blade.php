@@ -10,7 +10,7 @@
     <section class="grid gap-6 xl:grid-cols-2">
         <form wire:submit="savePart" class="app-card">
             <h2 class="text-xl font-bold">Nuevo repuesto</h2>
-            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            <div class="form-grid mt-5">
                 <input wire:model="partForm.sku" placeholder="SKU">
                 <input wire:model="partForm.name" placeholder="Nombre">
                 <select wire:model="partForm.supplier_id">
@@ -24,12 +24,12 @@
                 <input wire:model="partForm.stock_min" type="number" min="0" placeholder="Stock mínimo">
             </div>
             @error('partForm.sku') <p class="field-error mt-2">{{ $message }}</p> @enderror
-            <button type="submit" class="btn-primary mt-5">Crear repuesto</button>
+            <button type="submit" class="btn-primary mt-5 w-full sm:w-auto">Crear repuesto</button>
         </form>
 
         <form wire:submit="saveMovement" class="app-card">
             <h2 class="text-xl font-bold">Movimiento de stock</h2>
-            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            <div class="form-grid mt-5">
                 <select wire:model="movementForm.spare_part_id">
                     <option value="">Repuesto</option>
                     @foreach ($parts as $part)
@@ -51,15 +51,15 @@
             </div>
             <textarea wire:model="movementForm.notes" rows="2" placeholder="Notas" class="mt-4"></textarea>
             @error('movementForm.quantity') <p class="field-error mt-2">{{ $message }}</p> @enderror
-            <button type="submit" class="btn-primary mt-5">Registrar movimiento</button>
+            <button type="submit" class="btn-primary mt-5 w-full sm:w-auto">Registrar movimiento</button>
         </form>
     </section>
 
     <section class="grid gap-6 xl:grid-cols-[1fr_minmax(0,420px)]">
         <article class="app-card">
             <h2 class="text-xl font-bold">Repuestos</h2>
-            <div class="mt-5 overflow-x-auto">
-                <table class="data-table min-w-[560px]">
+            <div class="table-scroll mt-5">
+                <table class="data-table min-w-[32rem]">
                     <thead>
                         <tr>
                             <th>SKU</th>

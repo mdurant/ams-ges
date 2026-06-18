@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body data-authenticated="false" class="min-h-screen bg-surface text-text-primary antialiased">
+<body data-authenticated="false" class="min-h-screen overflow-x-hidden bg-surface text-text-primary antialiased">
     <div class="min-h-screen lg:grid lg:grid-cols-2">
         <section class="relative hidden overflow-hidden bg-text-primary px-10 py-12 text-white lg:flex lg:flex-col lg:justify-between">
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(42,133,255,0.35),transparent_55%)]"></div>
@@ -40,7 +40,7 @@
             </div>
         </section>
 
-        <main class="flex min-h-screen items-center justify-center px-4 py-10 sm:px-6">
+        <main class="flex min-h-screen items-center justify-center px-[max(1rem,env(safe-area-inset-left))] py-10 sm:px-6">
             <section class="auth-panel">
                 <div class="mb-8 lg:hidden">
                     <p class="page-eyebrow">AMS GES</p>

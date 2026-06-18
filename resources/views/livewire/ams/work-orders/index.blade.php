@@ -33,7 +33,7 @@
                 @error('form.summary') <p class="field-error">{{ $message }}</p> @enderror
             </div>
 
-            <div class="grid gap-4 sm:grid-cols-2">
+            <div class="form-grid">
                 <div>
                     <label>Tipo</label>
                     <select wire:model="form.type">
@@ -72,7 +72,7 @@
                 <textarea wire:model="form.resolution_notes" rows="3" placeholder="Detalle de cierre o hallazgos"></textarea>
             </div>
 
-            <div class="flex flex-col gap-3 border-t border-border-soft pt-5 sm:flex-row">
+            <div class="form-actions">
                 <button type="submit" class="btn-primary">Guardar</button>
                 @if ($editingId)
                     <button type="button" wire:click="resetForm" class="btn-secondary">Cancelar</button>
@@ -85,8 +85,8 @@
         <h2 class="text-xl font-bold">Órdenes de trabajo</h2>
         <p class="page-subtitle">Seguimiento de ejecución y asignación.</p>
 
-        <div class="mt-5 overflow-x-auto">
-            <table class="data-table min-w-[640px]">
+        <div class="table-scroll mt-5">
+            <table class="data-table min-w-[36rem]">
                 <thead>
                     <tr>
                         <th>Orden</th>

@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
     data-can-listen-inventory="{{ auth()->user()->can('inventory.view') ? 'true' : 'false' }}"
     data-can-listen-suppliers="{{ auth()->user()->can('suppliers.manage') || auth()->user()->can('inventory.view') ? 'true' : 'false' }}"
     data-can-listen-users="{{ auth()->user()->can('users.manage') || auth()->user()->can('assets.view') || auth()->user()->can('tickets.view') || auth()->user()->can('tickets.create') || auth()->user()->can('work-orders.view') ? 'true' : 'false' }}"
-    class="min-h-screen bg-surface text-text-primary antialiased"
+    class="min-h-screen overflow-x-hidden bg-surface text-text-primary antialiased"
     x-data="{ sidebarOpen: false }"
     @keydown.escape.window="sidebarOpen = false"
 >
@@ -107,27 +107,27 @@
             </div>
         </aside>
 
-        <div class="flex min-h-screen min-w-0 flex-1 flex-col lg:min-h-0">
-            <header class="sticky top-0 z-30 border-b border-border-soft bg-surface-elevated/95 px-4 py-4 backdrop-blur md:px-6">
-                <div class="flex items-center justify-between gap-4">
-                    <div class="flex items-center gap-3">
-                        <button type="button" class="rounded-xl border border-border-soft p-2.5 text-text-secondary hover:bg-surface lg:hidden" @click="sidebarOpen = true" aria-label="Abrir menú">
+        <div class="flex min-h-screen min-w-0 flex-1 flex-col overflow-x-hidden lg:min-h-0">
+            <header class="sticky top-0 z-30 border-b border-border-soft bg-surface-elevated/95 px-[max(1rem,env(safe-area-inset-left))] py-3 backdrop-blur sm:px-6 sm:py-4">
+                <div class="flex min-w-0 items-center justify-between gap-2 sm:gap-4">
+                    <div class="flex min-w-0 items-center gap-2 sm:gap-3">
+                        <button type="button" class="shrink-0 rounded-xl border border-border-soft p-2.5 text-text-secondary hover:bg-surface lg:hidden" @click="sidebarOpen = true" aria-label="Abrir menú">
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                         </button>
-                        <div>
-                            <p class="text-xs font-medium text-text-tertiary">America/Santiago</p>
-                            <p class="text-sm font-semibold text-text-primary">{{ now()->format('d M Y · H:i') }}</p>
+                        <div class="min-w-0">
+                            <p class="hidden text-xs font-medium text-text-tertiary sm:block">America/Santiago</p>
+                            <p class="truncate text-xs font-semibold text-text-primary sm:text-sm">{{ now()->format('d M Y · H:i') }}</p>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-3">
-                        <span class="hidden items-center gap-2 rounded-full bg-success-soft px-3 py-1 text-xs font-semibold text-success sm:inline-flex">
+                    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+                        <span class="hidden items-center gap-2 rounded-full bg-success-soft px-3 py-1 text-xs font-semibold text-success md:inline-flex">
                             <span class="h-2 w-2 rounded-full bg-success"></span>
                             En línea
                         </span>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
-                            <button type="submit" class="btn-secondary px-4 py-2">Salir</button>
+                            <button type="submit" class="btn-secondary px-3 py-2 text-xs sm:px-4 sm:text-sm">Salir</button>
                         </form>
                     </div>
                 </div>
@@ -139,7 +139,7 @@
                 </div>
             @endif
 
-            <main class="flex-1 p-4 md:p-6 lg:p-8">
+            <main class="app-main flex-1">
                 {{ $slot }}
             </main>
         </div>

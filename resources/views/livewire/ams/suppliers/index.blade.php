@@ -32,7 +32,7 @@
                 <input type="checkbox" wire:model="form.is_active" class="rounded border-border-strong text-brand-500 focus:ring-brand-500">
                 Proveedor activo
             </label>
-            <div class="flex flex-col gap-3 border-t border-border-soft pt-5 sm:flex-row">
+            <div class="form-actions">
                 <button type="submit" class="btn-primary">Guardar</button>
                 @if ($editingId)
                     <button type="button" wire:click="resetForm" class="btn-secondary">Cancelar</button>
@@ -45,8 +45,8 @@
         <h2 class="text-xl font-bold">Proveedores</h2>
         <p class="page-subtitle">Relación con inventario y repuestos.</p>
 
-        <div class="mt-5 overflow-x-auto">
-            <table class="data-table min-w-[640px]">
+        <div class="table-scroll mt-5">
+            <table class="data-table min-w-[36rem]">
                 <thead>
                     <tr>
                         <th>Proveedor</th>

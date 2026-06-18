@@ -29,7 +29,7 @@
                     <p class="text-sm text-text-secondary">Datos mínimos para reconocer el activo.</p>
                 </div>
 
-                <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div class="form-grid mt-4">
                     <div>
                         <label for="asset-code">Código<span class="required-mark">*</span></label>
                         <input id="asset-code" wire:model="form.code" placeholder="Ej: AMS-0001" autocomplete="off">
@@ -53,7 +53,7 @@
                     <h2 class="font-bold">2. Clasificación y ubicación</h2>
                 </div>
 
-                <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div class="form-grid mt-4">
                     <div>
                         <label for="asset-category">Categoría</label>
                         <select id="asset-category" wire:model="form.asset_category_id">
@@ -90,7 +90,7 @@
                     <h2 class="font-bold">3. Estado operacional</h2>
                 </div>
 
-                <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div class="form-grid mt-4">
                     <div>
                         <label for="asset-status">Estado<span class="required-mark">*</span></label>
                         <select id="asset-status" wire:model="form.status">
@@ -115,7 +115,7 @@
                 </div>
             </div>
 
-            <div class="flex flex-col gap-3 border-t border-border-soft pt-5 sm:flex-row">
+            <div class="form-actions">
                 <button type="submit" class="btn-primary">{{ $editingId ? 'Guardar cambios' : 'Crear activo' }}</button>
                 @if ($editingId)
                     <button type="button" wire:click="resetForm" class="btn-secondary">Cancelar edición</button>
@@ -130,11 +130,11 @@
                 <h2 class="text-xl font-bold">Activos</h2>
                 <p class="page-subtitle">Catálogo y ciclo de vida.</p>
             </div>
-            <input wire:model.live.debounce.400ms="search" placeholder="Buscar activo..." class="sm:max-w-xs">
+            <input wire:model.live.debounce.400ms="search" placeholder="Buscar activo..." class="w-full min-w-0 sm:max-w-xs">
         </div>
 
-        <div class="mt-5 overflow-x-auto">
-            <table class="data-table min-w-[640px]">
+        <div class="table-scroll mt-5">
+            <table class="data-table min-w-[36rem]">
                 <thead>
                     <tr>
                         <th>Activo</th>

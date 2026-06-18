@@ -29,7 +29,7 @@
                 @error('form.description') <p class="field-error">{{ $message }}</p> @enderror
             </div>
 
-            <div class="grid gap-4 sm:grid-cols-2">
+            <div class="form-grid">
                 <div>
                     <label>Prioridad</label>
                     <select wire:model="form.priority">
@@ -65,7 +65,7 @@
                 <input type="datetime-local" wire:model="form.sla_due_at">
             </div>
 
-            <div class="flex flex-col gap-3 border-t border-border-soft pt-5 sm:flex-row">
+            <div class="form-actions">
                 <button type="submit" class="btn-primary">Guardar</button>
                 @if ($editingId)
                     <button type="button" wire:click="resetForm" class="btn-secondary">Cancelar</button>
